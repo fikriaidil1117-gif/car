@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - AutoVault</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --bg: #0b1220;
+      --surface: rgba(255, 255, 255, 0.08);
+      --surface-strong: rgba(255, 255, 255, 0.12);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #f97316;
+      --shadow: 0 18px 50px rgba(4, 8, 20, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top right, rgba(249, 115, 22, 0.18), transparent 25%),
+                  linear-gradient(135deg, #0f172a 0%, #090d18 100%);
+      color: var(--text);
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: url('mobil.jpeg') no-repeat center/cover;
+      opacity: 0.1;
+      pointer-events: none;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 36px;
+      background: rgba(4, 8, 20, 0.95);
+      box-shadow: inset 0 -1px 0 rgba(255,255,255,0.04);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      animation: fadeInDown 0.8s ease;
+    }
+
+    header div {
+      font-size: 1.1rem;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin: 0 12px;
+      font-size: 0.97rem;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 80px 24px;
+      text-align: center;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px; /* sebelumnya 30px → sekarang lebih dekat */
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 3.6vw, 4rem);
+      line-height: 1.02;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      margin: 18px auto 0;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .content {
+      width: min(1040px, calc(100% - 40px));
+      margin: 0 auto 56px;
+      padding: 0 0 20px;
+      animation: fadeInUp 1s ease;
+    }
+
+    .booking-card {
+      display: grid;
+      gap: 32px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 28px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .title {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .title span {
+      color: var(--accent);
+    }
+
+    .booking-info {
+      display: grid;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    label {
+      display: block;
+      margin-top: 18px;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      margin-top: 10px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      font-size: 0.96rem;
+      outline: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: rgba(249, 115, 22, 0.9);
+      box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.12);
+      transform: translateY(-1px);
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .btn-full {
+      width: 100%;
+      margin-top: 24px;
+      padding: 16px 20px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 18px 40px rgba(249, 115, 22, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-full:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 42px rgba(249, 115, 22, 0.35);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 720px) {
+      header {
+        flex-direction: column;
+        gap: 14px;
+        padding: 18px 22px;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero {
+        padding-top: 42px;
+      }
+    }
+
+    .btn {
+      margin-top: 10px; /* kecil aja biar tidak terlalu jauh */
+      padding: 12px 20px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 14px 34px rgba(249, 115, 22, 0.2);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 38px rgba(249, 115, 22, 0.28);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      top: 22px;
+      transform: translateX(-50%) translateY(-10px);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.96);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 20px 48px rgba(4, 8, 20, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      z-index: 20;
+    }
+
+    .toast.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-icon {
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(249, 115, 22, 0.16);
+      color: #f97316;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div><b>AUTOVAULT</b></div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="tentang.html">Tentang Kami</a>
+    <a href="layanan.html">Layanan Servis</a>
+    <a href="booking.html">Booking Online</a>
+    <a href="harga.html">Daftar Harga</a>
+  </nav>
+</header>
+
+<div id="toast" class="toast" role="status">
+  <span class="toast-icon">✓</span>
+  <span id="toastText">Booking berhasil! Terima kasih.</span>
+</div>
+
+<section class="hero">
+  <h1>Selamat Datang di <span>AutoVault</span></h1>
+  <p>Solusi terbaik untuk servis mobil Anda dengan cepat dan terpercaya.</p>
+  <a href="booking.html" class="btn">Booking Online</a>
+</section>
+  <script>
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toastText');
+      text.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 4200);
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('status') === 'sukses') {
+      showToast('Booking selesai! Terima kasih telah menggunakan AutoVault.');
+      history.replaceState(null, '', window.location.pathname);
+    }
+  </script></body>
+</html>
